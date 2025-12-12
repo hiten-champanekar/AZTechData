@@ -1,0 +1,203 @@
+:root {
+          --bg: 25% 0.0075 70;
+
+          --pink: 77.75% 0.1003 350.51;
+          --gold: 84.16% 0.1169 71.19;
+          --mint: 84.12% 0.1334 165.28;
+
+          --mobile--w: 360px;
+          --mobile--h: 540px;
+
+          --outline-w: 9px;
+          --preview-bg: #fff;
+}
+
+/* wrapper specific so it doesn't affect entire site */
+.services-preview-root {
+          background: linear-gradient(50deg,
+                              oklch(from oklch(var(--bg)) 50% c h),
+                              oklch(from oklch(var(--bg)) 90% c h));
+          background-attachment: fixed;
+          min-height: 100vh;
+          padding: 3rem 2dvw;
+          box-sizing: border-box;
+}
+
+/* container */
+.card__container {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 2rem;
+          align-items: center;
+          justify-content: center;
+          height: 100%;
+}
+
+/* fade other previews when one hovered/focus-within */
+.card__container:has(:hover, :focus-within) .preview:not(:hover):not(:focus) {
+          opacity: 0.4;
+}
+
+/* card base */
+.card {
+          --bg-pos-y--start: 0;
+          --bg-pos-y--end: 0;
+          --bg-pos-y: var(--bg-pos-y--start);
+          --delay: 0;
+          --duration: 6s;
+          --img: url(https://assets.codepen.io/2392/360__homepage--full.png);
+          --shadow-blur: 24px;
+          --shadow-color: oklch(var(--bg));
+
+          background-clip: padding-box;
+          background-image: var(--img);
+          background-position-y: var(--bg-pos-y);
+          background-repeat: no-repeat;
+          background-size: cover;
+          background-attachment: fixed;
+
+          border: var(--outline-w) solid var(--border-color, transparent);
+          border-radius: 6px;
+          box-shadow: 0 0 var(--shadow-blur) 0 var(--shadow-color);
+
+          transition-property: border, box-shadow, filter, outline-offset, opacity, transform, z-index;
+          transition-duration: 0.15s, 0.15s, 0.6s, 0.6s, 0.3s, 0.3s, 0.15s;
+
+          filter: grayscale(100%) sepia(5%);
+          mix-blend-mode: multiply;
+          opacity: 0.69;
+
+          transform: scale(0.85) rotate(var(--rotation, -4deg));
+          outline: var(--outline-w) solid var(--preview-bg);
+          outline-offset: var(--outline-w);
+
+          min-height: var(--mobile--h);
+          height: 100%;
+          min-width: var(--mobile--w);
+          width: 100%;
+          position: relative;
+
+          animation-name: bg-scroll;
+          animation-delay: var(--delay);
+          animation-duration: var(--duration);
+          animation-fill-mode: forwards;
+
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-end;
+          padding: 1.25rem;
+          box-sizing: border-box;
+}
+
+/* hover / focus styles */
+.card:focus-within,
+.card:hover {
+          --shadow-blur: 200px;
+          --shadow-color: oklch(var(--gold));
+          --border-color: var(--shadow-color);
+
+          background-color: white;
+          mix-blend-mode: initial;
+          filter: none;
+          opacity: 1;
+
+          outline-offset: calc(var(--outline-w) / 2);
+
+          transform: scale(1) rotate(0deg);
+}
+
+.card:focus-within {
+          --shadow-color: oklch(var(--pink));
+          z-index: 5;
+}
+
+.card:hover {
+          z-index: 6;
+}
+
+/* smaller mobile variant (if used) */
+.card.mobile {
+          max-height: var(--mobile--h);
+          max-width: var(--mobile--w);
+}
+
+/* staggered background positions and rotations for nth cards */
+.card:nth-of-type(2) {
+          --bg-pos-y--end: calc(var(--mobile--h) * -1.025);
+          --rotation: 3deg;
+}
+
+.card:nth-of-type(3) {
+          --bg-pos-y--end: calc(var(--mobile--h) * -2.25);
+          --duration: 6.5s;
+          --rotation: -1deg;
+}
+
+.card:nth-of-type(4) {
+          --bg-pos-y--end: calc(var(--mobile--h) * -3.75);
+          --duration: 6.75s;
+          --rotation: -5deg;
+}
+
+.card:nth-of-type(5) {
+          --bg-pos-y--end: calc(var(--mobile--h) * -4.82);
+          --duration: 7s;
+          --rotation: -2deg;
+}
+
+.card:nth-of-type(6) {
+          --bg-pos-y--end: calc(var(--mobile--h) * -5.85);
+          --duration: 7.25s;
+          --rotation: 2deg;
+}
+
+.card:nth-of-type(7) {
+          --bg-pos-y--end: calc(var(--mobile--h) * -7.21);
+          --duration: 7.5s;
+          --rotation: 4deg;
+}
+
+/* content overlay inside card (so text remains readable) */
+.card .card-content {
+          backdrop-filter: blur(6px) saturate(120%);
+          background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.6));
+          border-radius: 6px;
+          padding: 0.75rem 1rem;
+          box-shadow: 0 6px 18px rgba(2, 6, 23, 0.08);
+}
+
+/* small title & brief */
+.card .title {
+          font-weight: 700;
+          color: #0f172a;
+          /* slate-900 */
+          font-size: 1rem;
+}
+
+.card .brief {
+          color: rgba(15, 23, 42, 0.7);
+          font-size: 0.875rem;
+          margin-top: 0.35rem;
+}
+
+/* helper link style */
+.card .view-link {
+          margin-top: 0.6rem;
+          font-size: 0.875rem;
+          color: #0ea5e9;
+          /* vsBlue-like */
+          font-weight: 600;
+}
+
+/* animation */
+@keyframes bg-scroll {
+          to {
+                    background-position-y: var(--bg-pos-y--end);
+          }
+}
+
+/* accessibility focus */
+.card:focus {
+          outline: 3px solid rgba(14, 165, 233, 0.18);
+          outline-offset: 4px;
+}
